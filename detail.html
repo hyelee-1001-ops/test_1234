@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>게시글 상세</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #f5f5f5;
+        font-family: sans-serif;
+        color: #222;
+      }
+
+      header {
+        height: 80px;
+        background: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 80px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .logo {
+        font-size: 32px;
+        font-weight: 800;
+      }
+
+      nav {
+        display: flex;
+        gap: 24px;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: black;
+        font-weight: 700;
+      }
+
+      .container {
+        width: 900px;
+        margin: 50px auto;
+      }
+
+      .detail-box {
+        background: white;
+        border-radius: 30px;
+        padding: 40px;
+        margin-bottom: 20px;
+      }
+
+      .path {
+        font-size: 13px;
+        color: #999;
+        margin-bottom: 18px;
+      }
+
+      .category {
+        display: inline-block;
+        background: #f4df8c;
+        padding: 8px 14px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      .title {
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 26px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .writer-wrap {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 34px;
+      }
+
+      .profile {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: #f4df8c;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: 800;
+      }
+
+      .writer-name {
+        font-weight: 800;
+        margin-bottom: 5px;
+      }
+
+      .info {
+        color: #999;
+        font-size: 14px;
+      }
+
+      .content {
+        line-height: 2;
+        color: #555;
+        font-size: 17px;
+      }
+
+      .reaction-box {
+        background: white;
+        border-radius: 22px;
+        padding: 20px 28px;
+        margin-bottom: 26px;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .reaction-left {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .heart-box {
+        background: #f4df8c;
+        padding: 13px 28px;
+        border-radius: 14px;
+        font-weight: 800;
+        color: #222;
+      }
+
+      .comment-summary {
+        color: #777;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .list-btn {
+        width: 120px;
+        height: 48px;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        background: white;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        text-decoration: none;
+        color: #222;
+        font-weight: 800;
+      }
+
+      .comment-box {
+        background: white;
+        border-radius: 30px;
+        padding: 40px;
+      }
+
+      .comment-title {
+        font-size: 28px;
+        font-weight: 800;
+        padding-bottom: 22px;
+        border-bottom: 1px solid #eee;
+        margin-bottom: 22px;
+      }
+
+      .comment {
+        padding: 22px 0;
+        border-bottom: 1px solid #eee;
+      }
+
+      .comment-top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 12px;
+      }
+
+      .comment-profile {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        font-weight: 800;
+        font-size: 14px;
+      }
+
+      .blue {
+        background: #d7ecff;
+      }
+
+      .yellow {
+        background: #f4df8c;
+      }
+
+      .green {
+        background: #dff5d8;
+      }
+
+      .comment-name {
+        font-weight: 800;
+        margin-bottom: 4px;
+      }
+
+      .comment-time {
+        font-size: 13px;
+        color: #999;
+      }
+
+      .comment-text {
+        margin-left: 56px;
+        color: #555;
+        line-height: 1.8;
+      }
+
+      .comment-input-box {
+        margin-top: 28px;
+      }
+
+      .comment-input-title {
+        font-size: 18px;
+        font-weight: 800;
+        margin-bottom: 14px;
+      }
+
+      .comment-input-wrap {
+        display: flex;
+        gap: 12px;
+      }
+
+      .comment-input-wrap input {
+        flex: 1;
+        height: 56px;
+        border: 1px solid #ddd;
+        border-radius: 14px;
+        padding: 0 18px;
+        font-size: 15px;
+      }
+
+      .comment-input-wrap button {
+        width: 110px;
+        height: 56px;
+        border: none;
+        border-radius: 14px;
+        background: #111;
+        color: white;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      footer {
+        margin-top: 80px;
+        background: #111;
+        color: white;
+        padding: 50px 80px;
+      }
+
+      .footer-logo {
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 10px;
+      }
+
+      .footer-text {
+        color: #999;
+        margin-bottom: 28px;
+      }
+
+      .copyright {
+        color: #777;
+        font-size: 14px;
+      }
+      #commentToggle {
+        display: none;
+      }
+
+      .comment-summary {
+        color: #777;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .comment-summary:hover {
+        color: #111;
+      }
+
+      .comment-box {
+        display: none;
+        background: white;
+        border-radius: 30px;
+        padding: 40px;
+      }
+
+      #commentToggle:checked ~ .comment-box {
+        display: block;
+      }
+      .heart-toggle {
+        display: none;
+      }
+
+      .heart-box {
+        background: #f4df8c;
+        padding: 13px 28px;
+        border-radius: 14px;
+        font-weight: 800;
+        color: #222;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .heart-on {
+        display: none;
+      }
+
+      #heartToggle:checked + .heart-box .heart-off {
+        display: none;
+      }
+
+      #heartToggle:checked + .heart-box .heart-on {
+        display: inline;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">PET35</div>
+
+      <nav>
+        <a href="index.html">홈</a>
+        <a href="community.html">커뮤니티</a>
+        <a href="#">마이페이지</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <div class="detail-box">
+        <div class="path">커뮤니티 / 강아지</div>
+
+        <div class="category">강아지</div>
+
+        <div class="title">우리 강아지가 밥을 안 먹어요 😢</div>
+
+        <div class="writer-wrap">
+          <div class="profile">댕</div>
+
+          <div>
+            <div class="writer-name">댕댕이집사</div>
+            <div class="info">2026.05.20 · 조회 142</div>
+          </div>
+        </div>
+
+        <div class="content">
+          강아지를 키운 지 6개월이 됐는데, 최근 들어 갑자기 밥을 잘 안 먹기
+          시작했어요.
+
+          <br /><br />
+
+          평소에는 밥을 정말 잘 먹었는데, 3~4일 전부터 그릇 앞에 서서 냄새만
+          맡고 돌아가더라고요. 간식은 먹는 것 같고, 활동량이나 기운은 평소와
+          비슷해 보여서 아픈 건 아닌 것 같기도 한데...
+
+          <br /><br />
+
+          혹시 비슷한 경험 있으신 분 계신가요? 사료를 바꿔봐야 할지, 아니면
+          병원에 가봐야 할지 판단이 안 서요. 조언 부탁드립니다! 🐾
+        </div>
+      </div>
+
+      <!-- 댓글 열고 닫기용 체크박스 -->
+      <input type="checkbox" id="commentToggle" />
+
+      <div class="reaction-box">
+        <div class="reaction-left">
+          <input type="checkbox" id="heartToggle" class="heart-toggle" />
+
+          <label for="heartToggle" class="heart-box">
+            <span class="heart-off">🤍 34</span>
+            <span class="heart-on">❤️ 35</span>
+          </label>
+
+          <!-- 댓글 버튼 -->
+          <label for="commentToggle" class="comment-summary">
+            💬 댓글 12개 보기
+          </label>
+        </div>
+
+        <a href="community.html" class="list-btn">← 목록으로</a>
+      </div>
+
+      <div class="comment-box">
+        <div class="comment-title">댓글 12</div>
+
+        <div class="comment">
+          <div class="comment-top">
+            <div class="comment-profile blue">냥</div>
+
+            <div>
+              <div class="comment-name">냥이집사</div>
+              <div class="comment-time">2시간 전</div>
+            </div>
+          </div>
+
+          <div class="comment-text">
+            저희 강아지도 그런 적 있었어요! 사료 브랜드를 바꾸니까 바로 잘
+            먹더라고요. 한번 사료 바꿔보세요 🥺
+          </div>
+        </div>
+
+        <div class="comment">
+          <div class="comment-top">
+            <div class="comment-profile yellow">펫</div>
+
+            <div>
+              <div class="comment-name">펫전문가</div>
+              <div class="comment-time">5시간 전</div>
+            </div>
+          </div>
+
+          <div class="comment-text">
+            식욕 부진이 3일 이상 지속되면 병원에 가보시는 걸 추천드려요. 간식은
+            먹더라도 평소와 다른 행동이 계속되면 확인이 필요할 수 있어요!
+          </div>
+        </div>
+
+        <div class="comment">
+          <div class="comment-top">
+            <div class="comment-profile green">콩</div>
+
+            <div>
+              <div class="comment-name">콩이아빠</div>
+              <div class="comment-time">어제</div>
+            </div>
+          </div>
+
+          <div class="comment-text">
+            저희는 밥 주는 시간을 일정하게 정했더니 해결됐어요 ㅎㅎ 간식 양도
+            조금 줄여보는 것도 괜찮을 것 같아요.
+          </div>
+        </div>
+
+        <div class="comment-input-box">
+          <div class="comment-input-title">댓글을 남겨보세요</div>
+
+          <div class="comment-input-wrap">
+            <input type="text" placeholder="따뜻한 댓글을 달아보세요 🐾" />
+            <button type="button">등록</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-logo">PET35</div>
+      <div class="footer-text">반려인을 위한 커뮤니티</div>
+      <div class="copyright">
+        © 2026 PET35 · TEAM 완조 · All rights reserved.
+      </div>
+    </footer>
+  </body>
+</html>
